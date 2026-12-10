@@ -1,0 +1,159 @@
+{
+  "generated_at": "2026-12-10 20:44 UTC",
+  "rows_in": 6433,
+  "rows_excluded": 18,
+  "rows_out": 6415,
+  "rows_flagged": 178,
+  "checks_run": 12,
+  "checks_passed": 4,
+  "checks": [
+    {
+      "id": "01_dropoff_after_pickup",
+      "name": "Drop-off is after pick-up",
+      "dimension": "validity",
+      "severity": "error",
+      "failing_rows": 6,
+      "failing_pct": 0.09,
+      "sample_trip_ids": [
+        1691,
+        5494,
+        5625,
+        5639,
+        6084
+      ]
+    },
+    {
+      "id": "02_plausible_speed",
+      "name": "Average speed is plausible (max 80 mph)",
+      "dimension": "validity",
+      "severity": "error",
+      "failing_rows": 11,
+      "failing_pct": 0.17,
+      "sample_trip_ids": [
+        401,
+        492,
+        771,
+        2388,
+        3242
+      ]
+    },
+    {
+      "id": "03_minimum_fare",
+      "name": "Fare is at least the 2.50 USD initial charge",
+      "dimension": "validity",
+      "severity": "error",
+      "failing_rows": 1,
+      "failing_pct": 0.02,
+      "sample_trip_ids": [
+        1502
+      ]
+    },
+    {
+      "id": "04_total_covers_components",
+      "name": "Total is at least fare + tip + tolls",
+      "dimension": "consistency",
+      "severity": "error",
+      "failing_rows": 0,
+      "failing_pct": 0.0,
+      "sample_trip_ids": []
+    },
+    {
+      "id": "05_no_duplicate_trips",
+      "name": "No duplicate trips",
+      "dimension": "uniqueness",
+      "severity": "error",
+      "failing_rows": 0,
+      "failing_pct": 0.0,
+      "sample_trip_ids": []
+    },
+    {
+      "id": "06_passenger_count",
+      "name": "Passenger count is between 1 and 6",
+      "dimension": "validity",
+      "severity": "warning",
+      "failing_rows": 96,
+      "failing_pct": 1.49,
+      "sample_trip_ids": [
+        8,
+        15,
+        42,
+        93,
+        118
+      ]
+    },
+    {
+      "id": "07_zero_distance_paid_trip",
+      "name": "No zero-distance trips with a fare above 10 USD",
+      "dimension": "consistency",
+      "severity": "warning",
+      "failing_rows": 17,
+      "failing_pct": 0.26,
+      "sample_trip_ids": [
+        43,
+        623,
+        971,
+        1483,
+        1691
+      ]
+    },
+    {
+      "id": "08_payment_known",
+      "name": "Payment type is recorded",
+      "dimension": "completeness",
+      "severity": "warning",
+      "failing_rows": 44,
+      "failing_pct": 0.68,
+      "sample_trip_ids": [
+        8,
+        446,
+        492,
+        546,
+        622
+      ]
+    },
+    {
+      "id": "09_zones_known",
+      "name": "Pick-up and drop-off zones are recorded",
+      "dimension": "completeness",
+      "severity": "warning",
+      "failing_rows": 50,
+      "failing_pct": 0.78,
+      "sample_trip_ids": [
+        43,
+        607,
+        623,
+        672,
+        712
+      ]
+    },
+    {
+      "id": "10_borough_values",
+      "name": "Borough is one of the five NYC boroughs",
+      "dimension": "validity",
+      "severity": "error",
+      "failing_rows": 0,
+      "failing_pct": 0.0,
+      "sample_trip_ids": []
+    },
+    {
+      "id": "11_cash_tips",
+      "name": "Cash trips have no recorded tip",
+      "dimension": "consistency",
+      "severity": "warning",
+      "failing_rows": 0,
+      "failing_pct": 0.0,
+      "sample_trip_ids": []
+    },
+    {
+      "id": "12_in_reporting_month",
+      "name": "Pick-up falls inside the reporting month (March 2019)",
+      "dimension": "timeliness",
+      "severity": "warning",
+      "failing_rows": 1,
+      "failing_pct": 0.02,
+      "sample_trip_ids": [
+        6204
+      ]
+    }
+  ]
+}
